@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* As classes dark: seguem o botão de tema do app (classe .light-mode no body),
+   e não o tema do sistema operacional. */
+@custom-variant dark (&:where(body:not(.light-mode), body:not(.light-mode) *));
+
+/* ==========================================================================
+   Aprende+ · Design D (flat, escuro por padrão, com modo claro)
+   --------------------------------------------------------------------------
+   Regras do sistema:
+   - Laranja (--c-accent) = marca e ação principal. Nada mais.
+   - Verde / amarelo / vermelho = status (bom / atenção / problema),
+     sempre acompanhados de ícone, seta ou texto.
+   - Superfícies se separam por tom de fundo; borda só onde precisa.
+   - Sem gradiente, glass, glow ou neon.
+   ========================================================================== */
+
+:root {
+  /* Escuro (padrão) */
+  --c-app: #111110;
+  --c-sidebar: #0B0B0A;
+  --c-surface: #1A1A19;
+  --c-surface-2: #222220;
+  --c-surface-3: #2A2A28;
+  --c-line: #2A2A28;
+  --c-line-soft: #232321;
+  --c-fg: #F5F5F4;
+  --c-fg-2: #D6D3D1;
+  --c-muted: #A8A29E;
+  --c-accent: #FF6B2C;
+  --c-accent-hover: #FF8048;
+  --c-accent-fg: #111110;
+  --c-accent-text: #FF7A3D;
+  --c-accent-soft: rgba(255, 107, 44, 0.14);
+  --c-good: #4CC38A;
+  --c-good-soft: rgba(76, 195, 138, 0.14);
+  --c-warn: #E5B33D;
+  --c-warn-soft: rgba(229, 179, 61, 0.14);
+  --c-bad: #F06A7A;
+  --c-bad-soft: rgba(240, 106, 122, 0.14);
+  --c-info: #7AA7E0;
+  --c-overlay: rgba(0, 0, 0, 0.6);
+
+  /* Cor de cada perfil. Só identifica quem é quem (seletor de perfil,
+     avatar, item ativo do menu); ações continuam no laranja da marca. */
+  --c-role-student: #FF7A3D;
+  --c-role-student-soft: rgba(255, 107, 44, 0.14);
+  --c-role-teacher: #E9C046;
+  --c-role-teacher-soft: rgba(233, 192, 70, 0.14);
+  --c-role-admin: #6FA8F5;
+  --c-role-admin-soft: rgba(111, 168, 245, 0.14);
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  color-scheme: dark;
+}
+
+/* Nomes antigos, mantidos para o código existente. Ficam em :root E em
+   .light-mode para serem recalculados quando o modo muda no <body>. */
+:root,
+.light-mode {
+  --primary-color: var(--c-accent);
+  --primary-grad: linear-gradient(var(--c-accent), var(--c-accent));
+  --bg-body: var(--c-app);
+  --bg-sidebar: var(--c-sidebar);
+  --bg-card: var(--c-surface);
+  --bg-glass: var(--c-surface);
+  --text-main: var(--c-fg);
+  --text-muted: var(--c-muted);
+  --border: var(--c-line);
+  --glass-border: var(--c-line);
+  --floating-btn: var(--c-surface-2);
+}
+
+.light-mode {
+  --c-app: #F7F7F5;
+  --c-sidebar: #FFFFFF;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F3F2F0;
+  --c-surface-3: #E9E7E4;
+  --c-line: #E4E2DF;
+  --c-line-soft: #EFEDEA;
+  --c-fg: #1C1917;
+  --c-fg-2: #44403C;
+  --c-muted: #57534E;
+  --c-accent: #F25C1C;
+  --c-accent-hover: #DC4E12;
+  --c-accent-fg: #111110;
+  --c-accent-text: #C2410C;
+  --c-accent-soft: rgba(242, 92, 28, 0.1);
+  --c-good: #15803D;
+  --c-good-soft: rgba(21, 128, 61, 0.1);
+  --c-warn: #A16207;
+  --c-warn-soft: rgba(202, 138, 4, 0.12);
+  --c-bad: #BE123C;
+  --c-bad-soft: rgba(190, 18, 60, 0.08);
+  --c-info: #2F6BB3;
+  --c-overlay: rgba(28, 25, 23, 0.4);
+
+  --c-role-student: #C2410C;
+  --c-role-student-soft: rgba(242, 92, 28, 0.1);
+  --c-role-teacher: #A16207;
+  --c-role-teacher-soft: rgba(202, 138, 4, 0.13);
+  --c-role-admin: #1D5FC2;
+  --c-role-admin-soft: rgba(29, 95, 194, 0.1);
+
+  --shadow-soft: 0 1px 2px rgba(28, 25, 23, 0.06);
+
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   Tokens do Tailwind. "inline" faz as classes lerem as variáveis direto,
+   então trocar .light-mode no body troca o tema inteiro.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Schibsted Grotesk", "IBM Plex Sans", sans-serif;
+
+  /* Cores semânticas (use estas em código novo) */
+  --color-app: var(--c-app);
+  --color-sidebar: var(--c-sidebar);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-line: var(--c-line);
+  --color-line-soft: var(--c-line-soft);
+  --color-fg: var(--c-fg);
+  --color-fg-2: var(--c-fg-2);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-accent-text: var(--c-accent-text);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-good: var(--c-good);
+  --color-good-soft: var(--c-good-soft);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-bad: var(--c-bad);
+  --color-bad-soft: var(--c-bad-soft);
+  --color-info: var(--c-info);
+  --color-role-student: var(--c-role-student);
+  --color-role-student-soft: var(--c-role-student-soft);
+  --color-role-teacher: var(--c-role-teacher);
+  --color-role-teacher-soft: var(--c-role-teacher-soft);
+  --color-role-admin: var(--c-role-admin);
+  --color-role-admin-soft: var(--c-role-admin-soft);
+
+  /* Laranja da marca (o código antigo usa orange-* por todo lado) */
+  --color-orange-50: var(--c-accent-soft);
+  --color-orange-100: var(--c-accent-soft);
+  --color-orange-200: color-mix(in oklab, var(--c-accent) 30%, transparent);
+  --color-orange-300: color-mix(in oklab, var(--c-accent) 55%, transparent);
+  --color-orange-400: var(--c-accent-text);
+  --color-orange-500: var(--c-accent);
+  --color-orange-600: var(--c-accent);
+  --color-orange-650: var(--c-accent-hover);
+  --color-orange-700: var(--c-accent-hover);
+  --color-orange-800: var(--c-accent-text);
+  --color-orange-900: var(--c-accent-text);
+
+  /* Status */
+  --color-emerald-50: var(--c-good-soft);
+  --color-emerald-100: var(--c-good-soft);
+  --color-emerald-200: color-mix(in oklab, var(--c-good) 30%, transparent);
+  --color-emerald-300: var(--c-good);
+  --color-emerald-400: var(--c-good);
+  --color-emerald-500: var(--c-good);
+  --color-emerald-600: var(--c-good);
+  --color-emerald-700: var(--c-good);
+  --color-green-50: var(--c-good-soft);
+  --color-green-100: var(--c-good-soft);
+  --color-green-400: var(--c-good);
+  --color-green-500: var(--c-good);
+  --color-green-600: var(--c-good);
+  --color-green-700: var(--c-good);
+  --color-teal-400: var(--c-good);
+  --color-teal-500: var(--c-good);
+
+  --color-amber-50: var(--c-warn-soft);
+  --color-amber-100: var(--c-warn-soft);
+  --color-amber-200: color-mix(in oklab, var(--c-warn) 30%, transparent);
+  --color-amber-300: var(--c-warn);
+  --color-amber-400: var(--c-warn);
+  --color-amber-500: var(--c-warn);
+  --color-amber-600: var(--c-warn);
+  --color-amber-700: var(--c-warn);
+  --color-yellow-400: var(--c-warn);
+  --color-yellow-500: var(--c-warn);
+  --color-yellow-600: var(--c-warn);
+
+  --color-red-50: var(--c-bad-soft);
+  --color-red-100: var(--c-bad-soft);
+  --color-red-200: color-mix(in oklab, var(--c-bad) 30%, transparent);
+  --color-red-300: var(--c-bad);
+  --color-red-400: var(--c-bad);
+  --color-red-500: var(--c-bad);
+  --color-red-600: var(--c-bad);
+  --color-red-700: var(--c-bad);
+  --color-rose-50: var(--c-bad-soft);
+  --color-rose-100: var(--c-bad-soft);
+  --color-rose-300: var(--c-bad);
+  --color-rose-400: var(--c-bad);
+  --color-rose-500: var(--c-bad);
+  --color-rose-600: var(--c-bad);
+
+  /* Informação (uso raro: links e avisos neutros) */
+  --color-blue-50: color-mix(in oklab, var(--c-info) 12%, transparent);
+  --color-blue-100: color-mix(in oklab, var(--c-info) 12%, transparent);
+  --color-blue-400: var(--c-info);
+  --color-blue-405: var(--c-info);
+  --color-blue-450: var(--c-info);
+  --color-blue-500: var(--c-info);
+  --color-blue-600: var(--c-info);
+  --color-sky-400: var(--c-info);
+  --color-sky-500: var(--c-info);
+  --color-indigo-500: var(--c-info);
+
+  /* Roxo era "cor de IA". Agora a IA usa a cor da marca. */
+  --color-purple-50: var(--c-accent-soft);
+  --color-purple-200: var(--c-accent-text);
+  --color-purple-400: var(--c-accent-text);
+  --color-purple-500: var(--c-accent);
+  --color-purple-600: var(--c-accent);
+  --color-violet-400: var(--c-accent-text);
+  --color-violet-500: var(--c-accent);
+
+  /* Cinzas: tudo vira a mesma escala quente (stone) */
+  --color-zinc-50: #FAFAF9;
+  --color-zinc-100: #F5F5F4;
+  --color-zinc-150: #EFEDEA;
+  --color-zinc-200: #E7E5E4;
+  --color-zinc-250: #DCD9D6;
+  --color-zinc-300: #D6D3D1;
+  --color-zinc-400: #A8A29E;
+  --color-zinc-450: #8F8984;
+  --color-zinc-500: #78716C;
+  --color-zinc-550: #66605B;
+  --color-zinc-600: #57534E;
+  --color-zinc-650: #4A4541;
+  --color-zinc-700: #44403C;
+  --color-zinc-800: #292524;
+  --color-zinc-850: #201D1B;
+  --color-zinc-900: #1C1917;
+  --color-zinc-950: #111110;
+  --color-slate-50: #FAFAF9;
+  --color-slate-100: #F5F5F4;
+  --color-slate-200: #E7E5E4;
+  --color-slate-300: #D6D3D1;
+  --color-slate-400: #A8A29E;
+  --color-slate-500: #78716C;
+  --color-slate-600: #57534E;
+  --color-slate-700: #44403C;
+  --color-slate-800: #292524;
+  --color-slate-900: #1C1917;
+  --color-gray-100: #F5F5F4;
+  --color-gray-200: #E7E5E4;
+  --color-gray-300: #D6D3D1;
+  --color-gray-400: #A8A29E;
+  --color-gray-500: #78716C;
+  --color-gray-600: #57534E;
+
+  /* Cantos menores e sombras quase nulas (flat) */
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 2px 8px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 4px 16px rgb(0 0 0 / 0.14);
+  --shadow-2xl: 0 16px 40px rgb(0 0 0 / 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+body {
+  background-color: var(--c-app);
+  color: var(--c-fg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  @apply font-sans antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--c-accent-soft);
+}
+
+/* Botão de ação: laranja com texto escuro (texto branco no laranja não passa
+   no contraste). Cobre o código antigo que usa bg-orange-* + text-white. */
+:is(.bg-orange-500, .bg-orange-600, .bg-accent, .sidebar-grad).text-white,
+:is(.bg-orange-500, .bg-orange-600, .bg-accent, .sidebar-grad) > .text-white {
+  color: var(--c-accent-fg);
+}
+
+/* No escuro, verde e vermelho de status são claros: texto escuro por cima. */
+body:not(.light-mode) :is(.bg-red-500, .bg-red-600, .bg-rose-500, .bg-emerald-500, .bg-emerald-600, .bg-green-500, .bg-amber-500).text-white {
+  color: #111110;
+}
+
+/* No claro, laranja como texto precisa ser mais escuro para ler bem. */
+.light-mode :is(.text-orange-500, .text-orange-600, .text-purple-500, .text-purple-600) {
+  color: var(--c-accent-text);
+}
+
+/* Tons 50–200 viraram fundos/bordas translúcidos. Quando o código antigo usa
+   esses tons como COR DE TEXTO (texto claro no escuro), usa a cor cheia. */
+.text-amber-200 { color: var(--c-warn); }
+.text-red-200, .text-rose-100, .text-rose-200 { color: var(--c-bad); }
+.text-emerald-100 { color: var(--c-good); }
+.text-orange-200, .text-purple-200 { color: var(--c-accent-text); }
+
+/* Utilitários legados, agora flat */
+.glass {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+}
+
+.sidebar-grad {
+  background: var(--c-accent);
+  color: var(--c-accent-fg);
+}
+
+.mesh-gradient {
+  background: var(--c-surface-2);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.text-display {
+  @apply font-display tracking-tight;
+}
+
+/* Rolagem discreta */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-line);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-muted);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

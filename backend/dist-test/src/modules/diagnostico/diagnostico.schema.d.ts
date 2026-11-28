@@ -1,0 +1,22 @@
+import { Schema } from '@google/genai';
+import { DesafioAvancadoCard, GapDetectadoCompacto, PlanoEstudoCardsPayload } from './diagnostico.types';
+export declare const LIMITES_MOBILE_PLANO: {
+    readonly RESUMO_MAX_CHARS: 220;
+    readonly TOPICO_MAX_CHARS: 65;
+    readonly MAX_PARAGRAFOS_EXPLICACAO: 3;
+    readonly PARAGRAFO_MAX_CHARS: 210;
+    readonly EXEMPLO_TITULO_MAX_CHARS: 80;
+    readonly EXEMPLO_MAX_PASSOS: 3;
+    readonly EXEMPLO_PASSO_MAX_CHARS: 140;
+    readonly EXEMPLO_CONCLUSAO_MAX_CHARS: 140;
+    readonly QUESTOES_POR_GAP: 2;
+    readonly ENUNCIADO_MAX_CHARS: 220;
+    readonly ALTERNATIVA_MAX_CHARS: 80;
+    readonly COMENTARIO_MAX_CHARS: 180;
+};
+export declare const SYSTEM_INSTRUCTION_DIAGNOSTICO_MOBILE: string;
+export declare const PLANO_ESTUDO_CARDS_SCHEMA: Schema;
+export declare const DESAFIOS_AVANCADOS_COMPACTOS: readonly DesafioAvancadoCard[];
+export declare function truncarTextoLimpo(texto: string, maxChars: number): string;
+export declare function montarPromptCompactoPorGaps(gapsDetectados: readonly GapDetectadoCompacto[]): string;
+export declare function sanitizarPlanoParaMobile(raw: unknown): PlanoEstudoCardsPayload;
